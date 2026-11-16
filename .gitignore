@@ -18,6 +18,10 @@ captures/
 .cxx/
 .navigation/
 
+# Antigravity IDE output
+/build-logic/bin/
+/core/model/bin/
+
 # Output build artifacts
 *.apk
 *.aab
