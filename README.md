@@ -42,7 +42,7 @@ the device holds the authoritative copy of your data.
 What a super node does is route ciphertext and hold it briefly for offline delivery. What it does
 **not** do is read it. See [Security](#security).
 
-**Project status:** version 0.8.1, pre-1.0 and in active development. Runs on **Android 13 (API 33)
+**Project status:** version 0.9.0, pre-1.0 and in active development. Runs on **Android 13 (API 33)
 and later**. APIs, wire formats, and storage schemas may still change between releases. See
 [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
@@ -111,6 +111,9 @@ with nothing to scan or type. It is optional; Photon works on its own too.
 - **Friend requests and contacts** - send a request, then accept, ignore, resend, or remove it;
   every request shows its direction and state. Senders can be blocked, contacts remarked and
   removed.
+- **Delivery receipts** - sender-visible indicators in chats and the conversation list showing
+  home-service acceptance, recipient-service or channel-host acceptance, expiry, and localized
+  delivery failures (service-level only, not device delivery or read receipts).
 - **Message actions** - copy, forward to a contact or channel, save, delete, and retry a failed
   send.
 - **Local history** - conversations and messages are stored on the device in an embedded SQLite

@@ -4,6 +4,35 @@ All notable changes to Photon are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Photon is pre-1.0: until 1.0, minor
 versions may change APIs, wire formats, and local storage schemas.
 
+## 0.9.0 - 2026-11-28
+
+Built on the Boson Network stack 3.2.1. Requires Android 13 (API 33) or later. Delivery receipts
+require a super node running Boson 3.2.1 or later; older nodes continue to work without delivery
+receipts.
+
+### Added
+
+- Sender-visible delivery receipts in chat threads and the conversation list. Outgoing messages
+  distinguish sending, home-service acceptance, recipient-service or channel-host acceptance,
+  delivery expiry, and localized failure outcomes (English and Simplified Chinese) without exposing
+  raw server error text. Delivery receipts reflect service acceptance, not device delivery or
+  reading.
+- Local persistence of delivery receipt state in the embedded Room database (automatic migration
+  from schema version 2 to 3), keeping delivery outcomes across restarts and handling receipts
+  received before outbox synchronization.
+
+### Changed
+
+- Limit message retry to failed local submissions (`Send not confirmed. Tap to retry`); messages
+  already accepted by the home service no longer offer retry.
+- Update the Boson client stack (`boson-messaging-client`, `boson-ion-store-client`,
+  `boson-director-client`, `boson-higgs`) to 3.2.1.
+
+### Fixed
+
+- Prevent chat list flicker when a newly sent message transitions to its confirmed message ID by
+  disabling item fade animations during confirmation.
+
 ## 0.8.1 - 2026-10-16
 
 Built on the Boson Network stack 3.2.0. Works alongside the new
