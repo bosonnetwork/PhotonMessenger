@@ -35,17 +35,15 @@ class ScannedCodeTest {
     private val key32 = Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(32) { it.toByte() })
 
     @Test
-    fun `super node codes are recognized, in the Boson string and the older JSON`() {
+    fun `super node codes are recognized`() {
         val code = ScannedCode.classify("boson:supernode:1:$id:https://node.example.org")
         assertTrue(code is ScannedCode.SuperNode)
         assertEquals("https://node.example.org", (code as ScannedCode.SuperNode).code.url)
-        assertTrue(ScannedCode.classify("""{"url": "https://node.example.org"}""") is ScannedCode.SuperNode)
     }
 
     @Test
-    fun `pairing codes are recognized, in the Boson string and the older form`() {
+    fun `pairing codes are recognized`() {
         assertTrue(ScannedCode.classify(" boson:pair:1:$id:$key32 ") is ScannedCode.Pairing)
-        assertTrue(ScannedCode.classify("bosonpair:1:$id:$key32") is ScannedCode.Pairing)
     }
 
     @Test
@@ -78,5 +76,8 @@ class ScannedCodeTest {
         assertEquals(ScannedCode.Unknown, ScannedCode.classify("https://example.org"))
         assertEquals(ScannedCode.Unknown, ScannedCode.classify("boson:supernode:1:not-an-id"))
         assertEquals(ScannedCode.Unknown, ScannedCode.classify("boson:pair:1:$id"))
+        assertEquals(ScannedCode.Unknown, ScannedCode.classify("bosonpair:1:$id:$key32"))
+        assertEquals(ScannedCode.Unknown, ScannedCode.classify("""{"url":"https://node.example.org","id":"$id"}"""))
+        assertEquals(ScannedCode.Unknown, ScannedCode.classify("""{"url":"https://node.example.org"}"""))
     }
 }

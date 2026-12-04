@@ -35,10 +35,10 @@ import io.bosonnetwork.director.client.SuperNodeCode
  * Identity, a private key.
  */
 sealed interface ScannedCode {
-    /** A super node: `boson:supernode:1`, or the JSON form read before it. */
+    /** A super-node code in the `boson:supernode:1` format. */
     data class SuperNode(val code: SuperNodeCode) : ScannedCode
 
-    /** A new device asking to be paired: `boson:pair:1`, or the form read before it. */
+    /** A device pairing code in the `boson:pair:1` format. */
     data class Pairing(val code: PairingCode) : ScannedCode
 
     /** A user's id: `did:boson:`, Base58 or hex. */
@@ -74,11 +74,6 @@ sealed interface ScannedCode {
                     else -> OtherBosonCode(namespace)
                 }
             }
-            if (value.startsWith("bosonpair:"))
-                return pairing(value)
-            if (value.startsWith("{"))
-                return superNode(value)
-
             // A key (64 bytes) is longer than an id (32), so the two can't be taken for each other.
             if (runCatching { KeyBackup.parse(value) }.isSuccess)
                 return PrivateKey

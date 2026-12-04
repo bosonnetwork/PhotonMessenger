@@ -217,9 +217,8 @@ class OnboardingViewModel @Inject constructor(
     private var lastScanned: String? = null
 
     /**
-     * Handles a scanned node code (`boson:supernode:1`, or the JSON form read before it): the node
-     * fields are filled and the flow returns to the (editable) node step. Any other code leaves the
-     * scanner open, saying what it is.
+     * Fills in the editable node fields from a scanned `boson:supernode:1` code. Any other code
+     * leaves the scanner open with a message.
      */
     fun onServerQrScanned(text: String) {
         if (text == lastScanned) return
@@ -229,7 +228,7 @@ class OnboardingViewModel @Inject constructor(
                 it.copy(
                     step = OnboardingStep.Server,
                     serverUrl = code.code.url,
-                    directorNodeId = code.code.nodeId.map { id -> id.toBase58String() }.orElse(""),
+                    directorNodeId = code.code.nodeId.orElseThrow().toBase58String(),
                     error = null,
                 )
             }
@@ -439,7 +438,7 @@ class OnboardingViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         serverUrl = answer.node.url,
-                        directorNodeId = answer.node.nodeId.map { id -> id.toBase58String() }.orElse(""),
+                        directorNodeId = answer.node.nodeId.orElseThrow().toBase58String(),
                         error = null,
                     )
                 }
