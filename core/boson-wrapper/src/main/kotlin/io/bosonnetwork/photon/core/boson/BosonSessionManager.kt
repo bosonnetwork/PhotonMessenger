@@ -137,11 +137,6 @@ class BosonSessionManager(
         )
 
         val client = factory.createMessagingClient(config).also { messagingClient = it }
-        ionStore = factory.buildIonStore(
-            coords = coords,
-            userId = BosonCrypto.idOf(userKey).toString(),
-            deviceKey64 = deviceKey64,
-        )
 
         client.addConnectionListener(connectionListener)
         shouldStayConnected = true
@@ -162,6 +157,13 @@ class BosonSessionManager(
             }
             throw e
         }
+        val previousIonStore = ionStore
+        ionStore = factory.buildIonStore(
+            coords = coords,
+            userId = BosonCrypto.idOf(userKey).toString(),
+            deviceKey64 = deviceKey64,
+        )
+        previousIonStore?.let { runCatching { it.close().awaitResult() } }
         // Publish only after start() so subscribers never query a half-initialised client. The
         // reconnect loop restarts this same instance, so the value doesn't churn on a flaky link.
         _client.value = client
@@ -175,7 +177,9 @@ class BosonSessionManager(
         }
         messagingClient = null
         _client.value = null
+        val storeToClose = ionStore
         ionStore = null
+        storeToClose?.let { runCatching { it.close().awaitResult() } }
         _connectionState.value = ConnectionState.DISCONNECTED
     }
 
